@@ -495,5 +495,14 @@ Add Spark metric `spark.task.maxBytesSpilled` alert threshold at 1GB per task.
             if session:
                 session.status = "failed"
                 db.commit()
-        except Exception:
-            pass
+        except Exception as cleanup_err:
+            logger.error(
+                "Failed to mark session %s as failed during cleanup: %s",
+                session_id,
+                cleanup_err,
+            )
+            try:
+                db.rollback()
+            except Exception:
+                pass
+            cb.emit("error", {"message": "Session status could not be updated; session may be stuck in 'investigating' state."})

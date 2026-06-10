@@ -98,3 +98,9 @@ class ReportResponse(BaseModel):
     session_name: str
     pipeline_type: str
     report_markdown: str
+
+
+# ── Investigation Start ─────────────────────────────────────────────
+class InvestigationStartResponse(BaseModel):
+    status: str
+    session_id: int

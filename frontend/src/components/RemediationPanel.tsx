@@ -13,13 +13,16 @@ export default function RemediationPanel({ sessionId, refreshTrigger }: Props) {
 
   useEffect(() => {
     if (!sessionId) return;
+    let cancelled = false;
     setLoading(true);
     setError(null);
 
     getReport(sessionId)
-      .then((r) => setReport(r.report_markdown))
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+      .then((r) => { if (!cancelled) setReport(r.report_markdown); })
+      .catch((err) => { if (!cancelled) setError(err.message); })
+      .finally(() => { if (!cancelled) setLoading(false); });
+
+    return () => { cancelled = true; };
   }, [sessionId, refreshTrigger]);
 
   const handleExport = () => {

@@ -14,15 +14,19 @@ export default function App() {
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [activeTab, setActiveTab] = useState<Tab>('investigate');
   const [sessionsLoading, setSessionsLoading] = useState(false);
+  const [sessionsError, setSessionsError] = useState<string | null>(null);
   const [investigating, setInvestigating] = useState(false);
   const [investigateError, setInvestigateError] = useState<string | null>(null);
   const [refreshTrigger, setRefreshTrigger] = useState(0);
 
   const loadSessions = useCallback(() => {
     setSessionsLoading(true);
+    setSessionsError(null);
     listSessions()
       .then((data) => setSessions(data.sessions))
-      .catch(() => {})
+      .catch((err: unknown) => {
+        setSessionsError(err instanceof Error ? err.message : 'Failed to load sessions');
+      })
       .finally(() => setSessionsLoading(false));
   }, []);
 
@@ -42,6 +46,7 @@ export default function App() {
       await startInvestigation(selectedId);
     } catch (err: unknown) {
       setInvestigateError(err instanceof Error ? err.message : 'Failed to start investigation');
+    } finally {
       setInvestigating(false);
     }
   };
@@ -91,7 +96,12 @@ export default function App() {
             <div className="text-gray-400 text-xs text-center py-4">Loading...</div>
           )}
 
-          {!sessionsLoading && sessions.length === 0 && (
+          {!sessionsLoading && sessionsError && (
+            <div className="text-red-500 text-xs text-center py-4 px-2">
+              {sessionsError}
+            </div>
+          )}
+          {!sessionsLoading && !sessionsError && sessions.length === 0 && (
             <div className="text-gray-400 text-xs text-center py-4">
               No sessions yet. Create one above.
             </div>

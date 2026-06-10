@@ -18,7 +18,7 @@ from typing import Optional
 from fastapi import FastAPI, Depends, HTTPException, UploadFile, File, Form, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
-from sqlalchemy.orm import Session as DBSession
+from sqlalchemy.orm import Session as DBSession, selectinload
 
 from backend.database import init_db, get_db
 from backend.models import DebugSession, Artifact, InvestigationStep, Finding
@@ -30,6 +30,7 @@ from backend.schemas import (
     InvestigationStepResponse,
     FindingResponse,
     ReportResponse,
+    InvestigationStartResponse,
 )
 from backend.services.investigation_engine import (
     run_investigation,
@@ -100,7 +101,15 @@ def create_session(body: SessionCreate, db: DBSession = Depends(get_db)):
 @app.get("/api/sessions", response_model=SessionListResponse)
 def list_sessions(db: DBSession = Depends(get_db)):
     """List all debug sessions."""
-    sessions = db.query(DebugSession).order_by(DebugSession.created_at.desc()).all()
+    sessions = (
+        db.query(DebugSession)
+        .options(
+            selectinload(DebugSession.artifacts),
+            selectinload(DebugSession.findings),
+        )
+        .order_by(DebugSession.created_at.desc())
+        .all()
+    )
     return SessionListResponse(
         sessions=[_session_to_response(s) for s in sessions]
     )
@@ -193,8 +202,8 @@ def delete_artifact(session_id: int, artifact_id: int, db: DBSession = Depends(g
 _investigation_progress: dict[int, ProgressCallback] = {}
 
 
-@app.post("/api/sessions/{session_id}/investigate", status_code=202)
-def start_investigation(session_id: int, db: DBSession = Depends(get_db)):
+@app.post("/api/sessions/{session_id}/investigate", status_code=202, response_model=InvestigationStartResponse)
+async def start_investigation(session_id: int, db: DBSession = Depends(get_db)):
     """Start an investigation for a debug session (runs in background)."""
     session = db.query(DebugSession).filter(DebugSession.id == session_id).first()
     if not session:
@@ -208,9 +217,10 @@ def start_investigation(session_id: int, db: DBSession = Depends(get_db)):
 
     # Run investigation in background
     api_key = os.environ.get("OPENROUTER_API_KEY") or os.environ.get("ANTHROPIC_API_KEY", "")
-    db_session = next(get_db())
 
     async def _run():
+        from backend.database import SessionLocal
+        db_session = SessionLocal()
         try:
             await run_investigation(
                 session_id=session_id,
@@ -220,7 +230,6 @@ def start_investigation(session_id: int, db: DBSession = Depends(get_db)):
             )
         finally:
             db_session.close()
-            # Keep the callback so SSE can still read it
             if session_id in _investigation_progress:
                 del _investigation_progress[session_id]
 
@@ -330,7 +339,7 @@ def get_investigation_steps(session_id: int, db: DBSession = Depends(get_db)):
             id=s.id,
             session_id=s.session_id,
             step_type=s.step_type,
-            content=json.loads(s.content) if isinstance(s.content, str) else s.content,
+            content=_safe_json(s.content),
             step_number=s.step_number,
             created_at=s.created_at,
         )
@@ -404,7 +413,7 @@ def get_report(session_id: int, db: DBSession = Depends(get_db)):
         step_type_label = step.step_type.replace("_", " ").title()
         report_lines.append(f"### Step {step.step_number}: {step_type_label}")
         content = _safe_json(step.content)
-        text = content.get("text", str(content))
+        text = content.get("text", str(content)) if isinstance(content, dict) else str(content)
         report_lines.append(text)
         report_lines.append("")
 
@@ -413,11 +422,11 @@ def get_report(session_id: int, db: DBSession = Depends(get_db)):
     report_lines.append("")
 
     for f in findings:
-        confidence_str = f" (Confidence: {f.confidence_score:.0f}%)" if f.confidence_score else ""
+        confidence_str = f" (Confidence: {f.confidence_score:.0f}%)" if f.confidence_score is not None else ""
         report_lines.append(f"### {f.finding_type.replace('_', ' ').title()}{confidence_str}")
         report_lines.append(f"**{f.title}**")
         content = _safe_json(f.content)
-        text = content.get("text", str(content))
+        text = content.get("text", str(content)) if isinstance(content, dict) else str(content)
         report_lines.append(text)
         report_lines.append("")
 

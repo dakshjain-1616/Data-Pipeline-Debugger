@@ -97,7 +97,7 @@ export default function InvestigationStream({ sessionId, active }: Props) {
         )}
 
         {events.map((evt, idx) => (
-          <div key={idx} className="text-sm">
+          <div key={`${sessionId}-${idx}`} className="text-sm">
             {evt.event === 'connected' && (
               <div className="text-green-600 text-xs">✓ Connected to investigation stream</div>
             )}
@@ -121,13 +121,12 @@ export default function InvestigationStream({ sessionId, active }: Props) {
                   const c = evt.content;
                   if (!c || !c.text) return null;
                   const txt = c.text;
-                  const display = typeof txt === 'string'
-                    ? txt.slice(0, 500)
-                    : JSON.stringify(txt, null, 2).slice(0, 500);
+                  const full = typeof txt === 'string' ? txt : JSON.stringify(txt, null, 2);
+                  const display = full.slice(0, 500);
                   return (
                     <pre className="text-xs text-gray-600 whitespace-pre-wrap mt-1 bg-gray-50 p-2 rounded">
-                      {String(display)}
-                      {String(txt).length > 500 ? '...' : ''}
+                      {display}
+                      {full.length > 500 ? '...' : ''}
                     </pre>
                   );
                 })()}

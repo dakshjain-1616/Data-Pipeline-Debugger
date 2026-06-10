@@ -14,13 +14,17 @@ export default function FindingsDashboard({ sessionId, refreshTrigger }: Props) 
 
   useEffect(() => {
     if (!sessionId) return;
+
+    let ignored = false;
     setLoading(true);
     setError(null);
 
     getFindings(sessionId)
-      .then(setFindings)
-      .catch((err) => setError(err.message))
-      .finally(() => setLoading(false));
+      .then((data) => { if (!ignored) setFindings(data); })
+      .catch((err) => { if (!ignored) setError(err.message); })
+      .finally(() => { if (!ignored) setLoading(false); });
+
+    return () => { ignored = true; };
   }, [sessionId, refreshTrigger]);
 
   const rootCauses = findings.filter((f) => f.finding_type === 'root_cause');
@@ -88,7 +92,7 @@ export default function FindingsDashboard({ sessionId, refreshTrigger }: Props) 
                 <div className="flex items-center justify-between mb-2">
                   <h4 className="text-sm font-medium text-red-900">{rc.title}</h4>
                   <span className={`text-xs font-bold ${confidenceColor(rc.confidence_score)}`}>
-                    {rc.confidence_score.toFixed(0)}% confidence
+                    {rc.confidence_score != null ? `${rc.confidence_score.toFixed(0)}% confidence` : 'N/A confidence'}
                   </span>
                 </div>
                 <div className="space-y-0.5">{renderContent(rc.content)}</div>

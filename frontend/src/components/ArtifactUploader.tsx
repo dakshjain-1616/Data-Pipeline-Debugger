@@ -47,11 +47,10 @@ export default function ArtifactUploader({ sessionId, onUploaded }: Props) {
 
     try {
       if (mode === 'file' && selectedFile) {
-        const content = await selectedFile.text();
-        if (content.length === 0) {
+        if (selectedFile.size === 0) {
           throw new Error('File is empty');
         }
-        await uploadArtifact(sessionId, name.trim(), fileType, content, selectedFile);
+        await uploadArtifact(sessionId, name.trim(), fileType, '', selectedFile);
       } else {
         await uploadArtifact(sessionId, name.trim(), fileType, pasteContent);
       }
