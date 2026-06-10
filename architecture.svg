@@ -1,0 +1,164 @@
+<svg viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg" font-family="system-ui,-apple-system,sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0C1A0C"/>
+      <stop offset="100%" stop-color="#0F2020"/>
+    </linearGradient>
+    <linearGradient id="fe" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0EA5E9"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </linearGradient>
+    <linearGradient id="be" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="adapt" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#D97706"/>
+    </linearGradient>
+    <linearGradient id="ai" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <filter id="shadow">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000" flood-opacity="0.5"/>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L0,6 L8,3 z" fill="#64748B"/>
+    </marker>
+  </defs>
+
+  <rect width="900" height="600" fill="url(#bg)"/>
+
+  <!-- Decorative dots -->
+  <g fill="#1A3A2A" opacity="0.6">
+    <circle cx="50" cy="50" r="2"/><circle cx="150" cy="30" r="1.5"/><circle cx="800" cy="80" r="2"/>
+    <circle cx="870" cy="200" r="1.5"/><circle cx="20" cy="400" r="2"/><circle cx="880" cy="500" r="1.5"/>
+  </g>
+
+  <!-- Title -->
+  <text x="450" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#E2E8F0" letter-spacing="0.5">Data Pipeline Debugger</text>
+  <text x="450" y="56" text-anchor="middle" font-size="11" fill="#475569">Hypothesis-Driven AI Debugging · Airflow · dbt · Spark · SSE Streaming</text>
+  <line x1="80" y1="66" x2="820" y2="66" stroke="#1E3A2A" stroke-width="1.5"/>
+
+  <!-- BROWSER LAYER -->
+  <rect x="30" y="76" width="840" height="105" rx="12" fill="#0A2030" stroke="#0EA5E9" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="30" y="76" width="840" height="30" rx="12" fill="url(#fe)" opacity="0.85"/>
+  <rect x="30" y="94" width="840" height="12" fill="url(#fe)" opacity="0.85"/>
+  <text x="450" y="95" text-anchor="middle" font-size="12" font-weight="700" fill="white" letter-spacing="2">BROWSER  —  React 18 + TypeScript + Tailwind + Vite</text>
+
+  <rect x="50" y="116" width="150" height="48" rx="7" fill="#0C3550" stroke="#38BDF8" stroke-width="1"/>
+  <text x="125" y="134" text-anchor="middle" font-size="10" font-weight="600" fill="#7DD3FC">SessionManager</text>
+  <text x="125" y="149" text-anchor="middle" font-size="8.5" fill="#BAE6FD">Create / load sessions</text>
+  <text x="125" y="161" text-anchor="middle" font-size="8.5" fill="#BAE6FD">Pipeline type selector</text>
+
+  <rect x="215" y="116" width="150" height="48" rx="7" fill="#0C3550" stroke="#38BDF8" stroke-width="1"/>
+  <text x="290" y="134" text-anchor="middle" font-size="10" font-weight="600" fill="#7DD3FC">ArtifactUploader</text>
+  <text x="290" y="149" text-anchor="middle" font-size="8.5" fill="#BAE6FD">Log / schema upload</text>
+  <text x="290" y="161" text-anchor="middle" font-size="8.5" fill="#BAE6FD">10 MB limit, multi-type</text>
+
+  <rect x="380" y="116" width="160" height="48" rx="7" fill="#0C3550" stroke="#38BDF8" stroke-width="1"/>
+  <text x="460" y="134" text-anchor="middle" font-size="10" font-weight="600" fill="#7DD3FC">InvestigationPanel</text>
+  <text x="460" y="149" text-anchor="middle" font-size="8.5" fill="#BAE6FD">SSE progress stream</text>
+  <text x="460" y="161" text-anchor="middle" font-size="8.5" fill="#BAE6FD">Hypothesis steps live</text>
+
+  <rect x="555" y="116" width="150" height="48" rx="7" fill="#0C3550" stroke="#38BDF8" stroke-width="1"/>
+  <text x="630" y="134" text-anchor="middle" font-size="10" font-weight="600" fill="#7DD3FC">FindingsViewer</text>
+  <text x="630" y="149" text-anchor="middle" font-size="8.5" fill="#BAE6FD">Root cause + remediation</text>
+  <text x="630" y="161" text-anchor="middle" font-size="8.5" fill="#BAE6FD">Confidence scores</text>
+
+  <rect x="720" y="116" width="130" height="48" rx="7" fill="#0C3550" stroke="#38BDF8" stroke-width="1"/>
+  <text x="785" y="134" text-anchor="middle" font-size="10" font-weight="600" fill="#7DD3FC">ReportExporter</text>
+  <text x="785" y="149" text-anchor="middle" font-size="8.5" fill="#BAE6FD">Markdown report</text>
+  <text x="785" y="161" text-anchor="middle" font-size="8.5" fill="#BAE6FD">Full session history</text>
+
+  <!-- Arrow -->
+  <line x1="450" y1="183" x2="450" y2="206" stroke="#64748B" stroke-width="2" marker-end="url(#arr)" stroke-dasharray="4,2"/>
+  <rect x="355" y="187" width="190" height="16" rx="8" fill="#0C1A0C"/>
+  <text x="450" y="198" text-anchor="middle" font-size="9" fill="#64748B">HTTP + SSE / EventSource</text>
+
+  <!-- BACKEND LAYER -->
+  <rect x="30" y="208" width="840" height="120" rx="12" fill="#0A2010" stroke="#10B981" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="30" y="208" width="840" height="30" rx="12" fill="url(#be)" opacity="0.85"/>
+  <rect x="30" y="226" width="840" height="12" fill="url(#be)" opacity="0.85"/>
+  <text x="450" y="227" text-anchor="middle" font-size="12" font-weight="700" fill="white" letter-spacing="2">FASTAPI BACKEND  —  Python 3.11+ · SQLAlchemy · asyncio</text>
+
+  <rect x="50" y="248" width="195" height="68" rx="8" fill="#052E16" stroke="#34D399" stroke-width="1"/>
+  <text x="147" y="265" text-anchor="middle" font-size="10" font-weight="700" fill="#6EE7B7">10 REST Endpoints</text>
+  <text x="147" y="279" text-anchor="middle" font-size="8" fill="#A7F3D0">POST /api/sessions</text>
+  <text x="147" y="291" text-anchor="middle" font-size="8" fill="#A7F3D0">POST /api/sessions/{id}/investigate</text>
+  <text x="147" y="303" text-anchor="middle" font-size="8" fill="#A7F3D0">GET  /api/sessions/{id}/stream (SSE)</text>
+  <text x="147" y="315" text-anchor="middle" font-size="8" fill="#A7F3D0">GET  /api/sessions/{id}/report</text>
+
+  <rect x="260" y="248" width="185" height="68" rx="8" fill="#052E16" stroke="#34D399" stroke-width="1"/>
+  <text x="352" y="265" text-anchor="middle" font-size="10" font-weight="700" fill="#6EE7B7">investigation_engine.py</text>
+  <text x="352" y="279" text-anchor="middle" font-size="8" fill="#A7F3D0">Hypothesis-driven loop</text>
+  <text x="352" y="291" text-anchor="middle" font-size="8" fill="#A7F3D0">Emit → Analyze → Refine</text>
+  <text x="352" y="303" text-anchor="middle" font-size="8" fill="#A7F3D0">SSE progress callback</text>
+  <text x="352" y="315" text-anchor="middle" font-size="8" fill="#A7F3D0">Simulated fallback (no key)</text>
+
+  <rect x="460" y="248" width="185" height="68" rx="8" fill="#052E16" stroke="#34D399" stroke-width="1"/>
+  <text x="552" y="265" text-anchor="middle" font-size="10" font-weight="700" fill="#6EE7B7">_safe_json() Parser</text>
+  <text x="552" y="279" text-anchor="middle" font-size="8" fill="#A7F3D0">Wraps all json.loads()</text>
+  <text x="552" y="291" text-anchor="middle" font-size="8" fill="#A7F3D0">Graceful on corrupt rows</text>
+  <text x="552" y="303" text-anchor="middle" font-size="8" fill="#A7F3D0">SQLAlchemy ORM models</text>
+  <text x="552" y="315" text-anchor="middle" font-size="8" fill="#A7F3D0">DebugSession / Finding</text>
+
+  <rect x="660" y="248" width="185" height="68" rx="8" fill="#052E16" stroke="#34D399" stroke-width="1"/>
+  <text x="752" y="265" text-anchor="middle" font-size="10" font-weight="700" fill="#6EE7B7">SQLite Database</text>
+  <text x="752" y="279" text-anchor="middle" font-size="8" fill="#A7F3D0">DebugSession</text>
+  <text x="752" y="291" text-anchor="middle" font-size="8" fill="#A7F3D0">Artifact</text>
+  <text x="752" y="303" text-anchor="middle" font-size="8" fill="#A7F3D0">InvestigationStep</text>
+  <text x="752" y="315" text-anchor="middle" font-size="8" fill="#A7F3D0">Finding</text>
+
+  <!-- Arrow to adapters -->
+  <line x1="352" y1="330" x2="352" y2="356" stroke="#64748B" stroke-width="2" marker-end="url(#arr)" stroke-dasharray="4,2"/>
+  <rect x="262" y="333" width="180" height="16" rx="8" fill="#0C1A0C"/>
+  <text x="352" y="344" text-anchor="middle" font-size="9" fill="#64748B">Domain-specific parsing</text>
+
+  <!-- PIPELINE ADAPTERS -->
+  <rect x="30" y="358" width="840" height="110" rx="12" fill="#2A1500" stroke="#F59E0B" stroke-width="1.5" filter="url(#shadow)"/>
+  <rect x="30" y="358" width="840" height="30" rx="12" fill="url(#adapt)" opacity="0.85"/>
+  <rect x="30" y="376" width="840" height="12" fill="url(#adapt)" opacity="0.85"/>
+  <text x="450" y="377" text-anchor="middle" font-size="12" font-weight="700" fill="white" letter-spacing="2">PIPELINE ADAPTERS  —  Airflow · dbt · Spark  (sample_data/ fixtures)</text>
+
+  <rect x="80" y="399" width="220" height="54" rx="8" fill="#451A00" stroke="#FCD34D" stroke-width="1"/>
+  <text x="190" y="416" text-anchor="middle" font-size="10" font-weight="600" fill="#FDE68A">AirflowAdapter</text>
+  <text x="190" y="430" text-anchor="middle" font-size="8.5" fill="#FEF3C7">DAG task state parsing</text>
+  <text x="190" y="442" text-anchor="middle" font-size="8.5" fill="#FEF3C7">Regex on log timestamps + tasks</text>
+  <text x="190" y="454" text-anchor="middle" font-size="8.5" fill="#FEF3C7">Diagnostic commands for context</text>
+
+  <rect x="340" y="399" width="220" height="54" rx="8" fill="#451A00" stroke="#FCD34D" stroke-width="1"/>
+  <text x="450" y="416" text-anchor="middle" font-size="10" font-weight="600" fill="#FDE68A">dbtAdapter</text>
+  <text x="450" y="430" text-anchor="middle" font-size="8.5" fill="#FEF3C7">Model name extraction</text>
+  <text x="450" y="442" text-anchor="middle" font-size="8.5" fill="#FEF3C7">Run status + test failures</text>
+  <text x="450" y="454" text-anchor="middle" font-size="8.5" fill="#FEF3C7">Lineage context for Claude</text>
+
+  <rect x="600" y="399" width="220" height="54" rx="8" fill="#451A00" stroke="#FCD34D" stroke-width="1"/>
+  <text x="710" y="416" text-anchor="middle" font-size="10" font-weight="600" fill="#FDE68A">SparkAdapter</text>
+  <text x="710" y="430" text-anchor="middle" font-size="8.5" fill="#FEF3C7">Job / stage / task metrics</text>
+  <text x="710" y="442" text-anchor="middle" font-size="8.5" fill="#FEF3C7">OOM + shuffle detection</text>
+  <text x="710" y="454" text-anchor="middle" font-size="8.5" fill="#FEF3C7">Executor failure parsing</text>
+
+  <!-- Arrow to Claude -->
+  <line x1="450" y1="470" x2="450" y2="494" stroke="#64748B" stroke-width="2" marker-end="url(#arr)" stroke-dasharray="4,2"/>
+  <rect x="355" y="474" width="190" height="16" rx="8" fill="#0C1A0C"/>
+  <text x="450" y="485" text-anchor="middle" font-size="9" fill="#64748B">Code snippets + diagnostics prompt</text>
+
+  <!-- CLAUDE -->
+  <rect x="140" y="496" width="620" height="54" rx="12" fill="#1A1040" stroke="#8B5CF6" stroke-width="1.5" filter="url(#shadow)"/>
+  <text x="450" y="518" text-anchor="middle" font-size="13" font-weight="700" fill="#DDD6FE">Anthropic API  —  claude-sonnet-4-20250514</text>
+  <text x="450" y="536" text-anchor="middle" font-size="9" fill="#A78BFA">Hypothesis ranking · Root cause identification · Remediation steps</text>
+
+  <!-- Footer -->
+  <rect x="30" y="558" width="840" height="30" rx="6" fill="#050E08" stroke="#1E3A2A" stroke-width="1"/>
+  <circle cx="60" cy="573" r="5" fill="#0EA5E9"/>
+  <text x="74" y="577" font-size="9" fill="#64748B">Frontend</text>
+  <circle cx="150" cy="573" r="5" fill="#10B981"/>
+  <text x="164" y="577" font-size="9" fill="#64748B">Backend</text>
+  <circle cx="240" cy="573" r="5" fill="#F59E0B"/>
+  <text x="254" y="577" font-size="9" fill="#64748B">Pipeline Adapters</text>
+  <circle cx="380" cy="573" r="5" fill="#8B5CF6"/>
+  <text x="394" y="577" font-size="9" fill="#64748B">Anthropic API</text>
+  <text x="620" y="577" font-size="9" fill="#334155">32 pytest passing · npm build verified · 3 sample log files</text>
+</svg>
